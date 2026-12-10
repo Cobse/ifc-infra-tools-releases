@@ -6,7 +6,7 @@ Rhino geometry and reinforcement to IFC 4.3:
 | Component | Does |
 | --- | --- |
 | IfcPropsFromExcel | Reads a property workbook (.xlsx) into a property table |
-| IfcGeomComposer | Turns a Brep into a host element (slab, wall, ...) |
+| IfcGeomComposer | Turns a Brep into a host element; the optional `ifc_class` input (dropdown) sets its IFC class, e.g. `IfcSlab` or `IfcWall.RETAININGWALL` (default `IfcBuildingElementProxy`) |
 | IfcRebarAttributes | Rebar size/grade/mandrel, position, spacing, hooks |
 | IfcRebarGroupComposer | Groups rebar curves in a host element |
 | IfcExport | Writes everything to an `.ifc` file |
@@ -36,16 +36,19 @@ The first time an IfcGH component solves, Rhino downloads `ifcopenshell` and
 
 ## IfcExport `param` keys
 
-Connect a panel to `param` with one `key = value` per line (all optional):
+Connect a panel to `param` with one `key = value` per line (all optional). Text
+values need no quotes (`IfcProject = V425 Kulvert Project`); quotes are still accepted.
 
 | Key | Meaning |
 | --- | --- |
-| `IfcSchema` | IFC schema, default `"IFC4X3_ADD2"` |
+| `IfcSchema` | IFC schema, default `IFC4X3_ADD2` |
 | `IfcProject` | Project name |
 | `IfcSite` | Site name |
+| `IfcBridge` | IfcBridge name, default `Bridge` |
+| `IfcBridgePredefinedType` | IfcBridge type: `ARCHED`, `CABLE_STAYED`, `CANTILEVER`, `CULVERT`, `FRAMEWORK`, `GIRDER`, `SUSPENSION`, `TRUSS` or `NOTDEFINED` (default); other text is written as `USERDEFINED` with a warning |
 | `IfcBasePoint` | Export vector `(x, y)` in mm: the real-world XY of the Rhino origin |
 | `IfcBasePointExport` | How the vector is stored: `site` (default), `mapconversion` or `world` |
-| `IfcCRS` | Coordinate reference system for `mapconversion`, e.g. `"EPSG:5111"` |
+| `IfcCRS` | Coordinate reference system for `mapconversion`, e.g. `EPSG:5111` |
 
 Model near the Rhino origin and let `IfcBasePoint` place the IFC at its real
 coordinates. The geometry itself is always written as modelled:
@@ -56,10 +59,12 @@ coordinates. The geometry itself is always written as modelled:
 - `world` - the vector is ignored.
 
 ```
-IfcProject = "E14 Mindre betongkonstruksjoner"
+IfcProject = E14 Mindre betongkonstruksjoner
+IfcBridge = E14 Kulvert
+IfcBridgePredefinedType = CULVERT
 IfcBasePoint = (98200000, 1609000000)
 IfcBasePointExport = mapconversion
-IfcCRS = "EPSG:5111"
+IfcCRS = EPSG:5111
 ```
 
 IfcExport shows a warning when the geometry lies more than 1 km from the Rhino
