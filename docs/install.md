@@ -6,8 +6,8 @@ Rhino geometry and reinforcement to IFC 4.3:
 | Component | Does |
 | --- | --- |
 | IfcPropsFromExcel | Reads a property workbook (.xlsx) into a property table |
-| IfcGeomComposer | Turns a Brep into a host element; the optional `ifc_class` input (dropdown) sets its IFC class, e.g. `IfcSlab` or `IfcWall.RETAININGWALL` (default `IfcBuildingElementProxy`) |
-| IfcRebarAttributes | Rebar size/grade/mandrel, position, spacing, hooks |
+| IfcGeomComposer | Turns a Brep into a host element; the optional `ifc_class` input (dropdown) sets its IFC class, e.g. `IfcSlab` or `IfcWall.RETAININGWALL` (default `IfcBuildingElementProxy`); the optional `overrides` input (list of `Name=value` texts) changes or adds properties on this host, see `docs/properties.md` |
+| IfcRebarAttributes | Rebar size, grade, mandrel diameter, position, spacing, overrides, hooks |
 | IfcRebarGroupComposer | Groups rebar curves in a host element |
 | IfcExport | Writes everything to an `.ifc` file |
 
